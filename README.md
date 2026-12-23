@@ -1,14 +1,33 @@
 # Gold Price Forecasting
 
-A walk-forward forecast of a synthetic gold-like price series using rolling historical fit windows. Results illustrate a validation procedure, not a claim about gold prices or investment performance.
+Uses a rolling historical window to demonstrate walk-forward validation on a synthetic gold-like price series.
 
-This is a fresh implementation of the project idea, not a copy of the earlier tutorial or Kaggle code. The notebook generates its own demo inputs, and any reported scores describe that demo only.
+## How it works
+
+1. Generate a noisy series and derive current return, trend, and dispersion features.
+2. Fit a regularized linear model using past data at each step, with a new fit for the next forecast.
+3. Plot rolling absolute error alongside a no-change baseline.
 
 ## Run locally
 
-```sh
-python -m pip install notebook numpy pandas matplotlib
-jupyter notebook gold-price-forecast-reimplementation.ipynb
-```
+**Stack:** Python, Jupyter Notebook, NumPy, pandas, Matplotlib.
 
-Run the cells from top to bottom. No data download, saved output, or credentials are included.
+1. Download or clone this repository and open its folder in a terminal.
+2. Install dependencies, then open the notebook:
+
+   ```bash
+   python -m pip install notebook numpy pandas matplotlib
+   jupyter notebook gold-price-forecast-reimplementation.ipynb
+   ```
+
+3. Run the cells from top to bottom. No separate dataset is required.
+
+## Repository layout
+
+- [`gold-price-forecast-reimplementation.ipynb`](gold-price-forecast-reimplementation.ipynb): Project notebook.
+
+## Scope
+
+The series is generated. The notebook does not forecast gold prices or estimate investment returns.
+
+This notebook is a fresh educational reimplementation of the project idea. It does not include copied tutorial code, credentials, or saved results.
